@@ -221,6 +221,7 @@ async function handleLogin(event) {
    DASHBOARD
    ========================================================= */
 
+
 function createDashboard() {
   const isAdmin = currentProfile.role === "admin";
 
@@ -238,52 +239,24 @@ function createDashboard() {
     <main>
       <section class="intro">
         <div>
-          <p class="eyebrow">${isAdmin ? "ADMINISTRATOR" : "LAB STAFF"}</p>
-          <h2>Welcome, ${escapeHTML(currentProfile.display_name)}.</h2>
+          <p class="eyebrow">HARVEST LAB MANAGEMENT</p>
+          <h2>Laboratory Analysis</h2>
+          <p class="muted">Pour More Into Life.</p>
+        </div>
+      </section>
+
+      ${isAdmin ? `
+        <section id="adminPanel">
+          <h2>Administrator Dashboard</h2>
           <p class="muted">
-            ${isAdmin ? "Full laboratory administration" : "Laboratory workspace"}
+            Manage laboratory operations and employees.
           </p>
-        </div>
-      </section>
-
-      <section class="summary">
-        <div class="summary-card">
-          <span>Account</span>
-          <strong>${escapeHTML(currentProfile.username)}</strong>
-        </div>
-        <div class="summary-card">
-          <span>Role</span>
-          <strong>${escapeHTML(currentProfile.role)}</strong>
-        </div>
-        <div class="summary-card">
-          <span>Status</span>
-          <strong>Active</strong>
-        </div>
-      </section>
-
-      <section id="adminPanel" ${isAdmin ? "" : "hidden"}>
-        <h2>Administrator tools</h2>
-        <p class="muted">
-          User management and password resets will be connected
-          through a secure administrator service.
-        </p>
-        <div class="summary-card">
-          <strong>Admin account: Akash</strong>
-          <p>Manage employees, tanks, assignments and approvals.</p>
-        </div>
-      </section>
-
-      <section id="staffPanel" ${isAdmin ? "hidden" : ""}>
-        <h2>Staff workspace</h2>
-        <p class="muted">
-          Your assigned tank records will appear here when tank
-          assignment screens are connected.
-        </p>
-        <div id="assignmentResults"></div>
-      </section>
+        </section>
+      ` : ""}
 
       <section class="controls">
         <h2>Laboratory analysis</h2>
+
         <label for="searchInput">Search tank or wine</label>
         <input id="searchInput" type="search"
                placeholder="e.g. Tank 113, Cabernet Sauvignon">
