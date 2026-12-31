@@ -7,7 +7,7 @@
 
 /* STEP 1: ADD YOUR SUPABASE DETAILS HERE */
 const SUPABASE_URL = "https://dfzdsbvsveuczabtujiq.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = ""sb_publishable_NL5ymhsg-DkdY0eWAUnMOg_tRs9H-w7";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_NL5ymhsg-DkdY0eWAUnMOg_tRs9H-w7";
 
 /* STEP 2: GOOGLE SHEETS DATA */
 const CSV_URL =
